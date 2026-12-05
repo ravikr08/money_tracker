@@ -1,78 +1,107 @@
-# Visit - 
-https://money-manager.ravikr08-in.workers.dev/
+# Money Manager
 
-# React + TypeScript + Vite
+An offline-first personal finance application for tracking money across accounts, wallets, and credit cards. The project is organized around explicit financial domain rules and a feature-based architecture, with local data persistence so financial records remain on the user's device.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Live Application
 
-Currently, two official plugins are available:
+[Open Money Manager](https://money-manager.ravikr08-in.workers.dev/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Product Goals
 
-## React Compiler
+Money Manager is designed to give users a clear view of their financial position and a structured way to record everyday money movement.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Core Areas
 
-## Expanding the ESLint configuration
+- **Dashboard:** Summarize balances, net worth, income, expenses, outstanding card balances, recent activity, and account information.
+- **Accounts:** Organize financial accounts and track their balances and transaction history.
+- **Credit cards:** Track card limits, outstanding balances, billing cycles, statement dates, and due dates.
+- **Transactions:** Record income, expenses, transfers, and credit-card payments.
+- **Categories:** Organize transactions with custom categories.
+- **Recurring activity:** Define recurring transaction rules and review generated entries.
+- **Reports and search:** Review spending patterns and find transactions.
+- **Settings:** Manage application preferences.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+> The feature list describes the product scope. Availability of individual workflows may vary as development progresses.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Architecture
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+The application follows a feature-oriented, layered structure:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+React UI
+   ↓
+Application state
+   ↓
+Feature services
+   ↓
+Repositories
+   ↓
+Dexie / IndexedDB
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The intent is to keep UI components separate from business operations and persistence, while keeping the application usable without a remote application server.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Tech Stack
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- React 19
+- TypeScript
+- Vite
+- Redux Toolkit and Zustand
+- Dexie with IndexedDB
+- React Router
+- Tailwind CSS
+- Base UI and shadcn component tooling
+- Lucide icons
+- Cloudflare Workers for deployment
 
+## Run Locally
+
+### Prerequisites
+
+- Node.js (use the version specified by `.node-version`)
+- npm
+
+Clone the repository and install dependencies:
+
+```bash
+git clone https://github.com/ravikr08/money_tracker.git
+cd money_tracker
+npm install
 ```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Vite prints the local URL in the terminal.
+
+## Available Commands
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the local development server |
+| `npm run build` | Run TypeScript project builds and create the production bundle |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
+
+## Project Documentation
+
+The `docs/` directory contains the product and engineering documentation, including:
+
+- Project scope and requirements
+- Domain model and business rules
+- Feature definitions
+- User flows
+- Technical architecture and project structure
+
+These documents explain the reasoning behind the application's data model and feature boundaries.
+
+## Data and Privacy
+
+The application is designed around local persistence with IndexedDB. Treat browser storage as device-local data: clear site data or browser-profile loss can remove locally stored records. Keep backups where the application provides an export workflow.
+
+## Repository
+
+[View the source code](https://github.com/ravikr08/money_tracker)
